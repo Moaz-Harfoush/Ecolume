@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoLume - Innovative bio-tech platform merging nature and technology. Explore smart ecosystems, sustainable solutions, and AI-powered green innovations. Join the digital eco-revolution today.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="output.css">
+    <title>EcoLume</title>
+</head>
+<body>
+
+    <!-- ===== Fixed background container for floating leaves ===== -->
+    <div class="fixed w-full h-full pointer-events-none -z-20">
+        
+        <!-- First leaf element -->
+        <div class="leaf leaf-1">
+        </div>
+
+        <!-- Second leaf element  -->
+        <div class="leaf leaf-2">
+        </div>
+
+        <!-- Third leaf element -->
+        <div class="leaf leaf-3">
+        </div>
+
+    </div>
+    <!-- ===== Particle system container for floating glowing dots ===== -->
+    <div class="particle-system" id="particleSystem"></div>
+
+    <!-- Main website header fixed at the top -->
+    <header class="w-full h-20 bg-deep-forest fixed top-0 z-10 duration-300">
+
+        <!-- Navigation bar with logo and menu -->
+        <nav class="w-full h-full flex justify-between items-center px-16 max-lg:px-6">
+
+            <!-- Logo container with rotating leaf icon -->
+            <div class="flex items-center gap-2">
+
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-green to-accent-blue shadow-[0_0_10px_theme(colors.primary-green)]
+                flex items-center justify-center text-2xl animate-spinSlow">🌿</div>
+                
+                <!-- Brand title with gradient color -->
+                <span class="bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent
+                text-3xl font-bold tracking-[1.5px]">EcoLume</span>
+            
+            </div>
+        
+            <!-- Desktop navigation links -->
+            <ul class="w-full h-10 rounded-3xl max-w-[27rem] flex max-md:hidden items-center gap-4 bg-deep-forest border-[1px] border-secondary-green">
+                <li ><a class="active" href="#home">Home</a></li>
+                <li ><a href="#features">Features</a></li>
+                <li ><a href="#about">About</a></li>
+                <li ><a href="#contact">Contact</a></li>
+            </ul>  
+            
+            <!-- Hamburger menu icon for mobile view -->
+            <div class="menu-toggle w-[35px] h-[18px] relative cursor-pointer hidden max-md:flex">
+            
+                <span class="menu-bar top-0"></span>
+
+                <span class="menu-bar top-[9px]"></span>
+                
+                <span class="menu-bar top-[18px]"></span>
+            
+            </div>
+    
+        </nav>
+
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="w-full h-screen max-lg:h-fit max-lg:py-16 pl-8 max-lg:pl-0 flex justify-around max-lg:items-center max-lg:gap-16 max-lg:flex-col-reverse overflow-hidden">
+    
+        <!-- Left content area (text and buttons) -->
+        <div class="w-[550px] flex flex-col gap-6 justify-center max-md:items-center max-lg:text-center">
+            
+            <!-- Main headline with gradient text -->
+            <h2 class=" leading-[90px] max-md:leading-[60px] text-[70px] max-md:text-[40px] font-bold
+                        bg-[linear-gradient(135deg,theme(colors.light-mint),theme(colors.primary-green),theme(colors.accent-blue))] bg-clip-text text-transparent 
+                        max-md:px-16 max-md:w-4/5 select-none">Where Nature Meets Innovation</h2>
+            
+            <!-- Sub description text -->
+            <p class="text-light-mint text-xl max-md:text-base max-md:w-3/6">Harness the power of bio-inspired technology to create sustainable solutions for tomorrow. Join the green revolution that's reshaping our digital future.</p>
+            
+            <!-- Button group -->
+            <div class="flex gap-12 max-md:flex-col max-md:gap-6">
+            
+                <a href="#features" class="px-8 py-3 rounded-full font-semibold
+                bg-gradient-to-br from-primary-green to-accent-blue shadow-[0_0_10px_theme(colors.primary-green)]
+                text-xl text-nowrap select-none transition-all duration-300 
+                hover:-translate-y-2 hover:shadow-[0_0_20px_theme(colors.primary-green)] ">
+                    🌱 Explore Solutions
+                </a>
+
+                <a href="#about" class="px-8 py-3 border-2 border-primary-green 
+                rounded-full text-primary-green text-xl font-semibold text-nowrap select-none
+                shadow-[_0_0_5px_theme(colors.primary-green)] transition-all duration-300
+                hover:shadow-[0_0_10px_theme(colors.primary-green)] hover:-translate-y-2">
+                    📖 Learn More
+                </a>
+            
+            </div>
+
+        </div>
+
+        <!-- Right content area (animated bio-sphere) -->
+        <div class="w-[500px] flex items-center justify-center relative">
+
+            <!-- Bio-sphere container with glow gradient and pulse animation -->
+            <div class="bio-sphere w-96 h-96 max-md:w-64 max-md:h-64 rounded-full relative flex items-center justify-center   
+                        animate-spherePulse bg-[radial-gradient(circle_at_30%_30%,theme(colors.glow-green)_0%,transparent_50%),radial-gradient(circle_at_70%_70%,theme(colors.glow-blue)_0%,transparent_50%)]">
+                
+                <!-- Inner rotating text layers -->
+                <div class="w-full h-full relative z-6 flex items-center justify-center">
+                
+                    <div class="text-circle animate-rotateText active">BIO • TECH</div>
+                
+                    <div class="text-circle animate-rotateText [animation-delay:-3s]">ECO • FUTURE</div>
+                
+                    <div class="text-circle animate-rotateText [animation-delay:-6s]">GREEN • INNOVATION</div>
+                
+                </div>
+
+            </div>
+        
+        </div>
+    
+    </section>
+
+    <!-- Stats Section Container -->
+    <section class="stats-section h-fit py-24 mt-10 bg-primary-green/5 border-y-2 border-y-primary-green/20 flex flex-wrap justify-around gap-10 items-center text-center">
+        
+        <div >
+            <h3>98%</h3>
+            <p>Energy Efficiency</p>
+        </div>
+        
+        <div>
+            <h3>2.5M+</h3>
+            <p>Carbon Tons Saved</p>
+        </div>
+        
+        <div>
+            <h3>150+</h3>
+            <p>Partner Companies</p>
+        </div>
+        
+        <div>
+            <h3>24/7</h3>
+            <p>Ecosystem Monitoring</p>
+        </div>
+    
+    </section>
+
+    <!-- Features Section Container -->
+    <section id="features" class="features-section flex flex-col gap-20 max-md:px-5">
+
+        <!-- Section Title -->
+        <h2 class="bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent 
+        text-5xl max-md:text-4xl text-center font-bold mt-20 max-md:px-5">Bio-Tech Innovation Hub</h2>
+        
+        <!-- Cards Container -->
+        <div class="flex justify-around flex-wrap gap-5 max-md:px-5">
+
+            <!-- Left Side: Feature Cards -->
+            <div class="max-md:w-60 p-6 rounded-3xl max-md:p-3 flex flex-col gap-5 bg-primary-green/5 border-2 border-primary-green/20">
+                
+                <div class="feature-card active" data-number="0">
+                
+                    <div>🌿</div>
+
+                    <div>
+                        
+                        <h3>Smart Ecosystems</h3>
+                        <p>AI-powered environmental monitoring</p>
+                    
+                    </div>
+                
+                </div>
+                
+                <div class="feature-card" data-number="1">
+                
+                    <div>♻️</div>
+
+                    <div>
+                        <h3>Circular Systems</h3>
+                        <p>Zero-waste technology loops</p>
+                    </div>
+                
+                </div>
+                
+                <div class="feature-card" data-number="2">
+                
+                    <div>🔋</div>
+                    
+                    <div>
+
+                        <h3>Bio Energy</h3>
+                        <p>Nature-inspired power solutions</p>
+                    
+                    </div>
+                
+                </div>
+                
+                <div class="feature-card" data-number="3">
+                
+                    <div>🌊</div>
+
+                    <div>
+                        <h3>Fluid Networks</h3>
+                        <p>Adaptive communication systems</p>
+                    </div>
+                
+                </div>
+                
+                <div class="feature-card" data-number="4">
+                
+                    <div>🧬</div>
+
+                    <div>
+
+                        <h3>Adaptive Architecture</h3>
+                        <p>Self-healing infrastructure</p>
+                    
+                    </div>
+                
+                </div>
+                
+                <div class="feature-card" data-number="5">
+                
+                    <div>🌍</div>
+
+                    <div>
+
+                        <h3>Global Symbiosis</h3>
+                        <p>Worldwide eco-networks</p>
+                    
+                    </div>
+                
+                </div>
+            
+            </div>
+
+            <!-- Right Side: Feature Detail Display -->
+            <div class="w-[41rem] max-md:w-60 rounded-3xl px-9 py-14 max-md:px-3 bg-primary-green/5 border-2 border-primary-green/20 flex flex-col gap-10 relative">
+
+                <h2 class="feature-title bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent text-4xl font-bold max-md:text-2xl max-md:text-center"></h2>
+
+                <div class="feature-icon animate-flipGlowPulse w-24 h-24 rounded-full flex items-center justify-center text-3xl bg-primary-green/5 shadow-[0_0_32px_theme(colors.primary-green)] 
+                            absolute top-6 right-5 max-md:top-0 max-md:right-0">
+                    
+                </div>
+
+                <p class="feature-description text-light-mint text-xl max-md:text-sm max-md:text-center"></p>
+
+                <div class="feature-benefits flex flex-wrap justify-between gap-5 max-lg:justify-center ">
+
+                    <div class="benefit-item-1">
+
+                        <h3></h3>
+                    
+                        <p></p>
+                    
+                    </div>
+
+                    <div class="benefit-item-2">
+                    
+                        <h3></h3>
+                    
+                        <p></p>
+                    
+                    </div>
+
+                    <div class="benefit-item-3">
+
+                        <h3></h3>
+                    
+                        <p></p>
+                    
+                    </div>
+                    
+                    <div class="benefit-item-4">
+
+                        <h3></h3>
+                        
+                        <p></p>
+                    
+                    </div>
+
+                </div>
+
+                <button class="feature-button w-80 py-3 bg-gradient-to-br from-primary-green to-accent-blue 
+                                shadow-[0_0_10px_theme(colors.primary-green)] rounded-full font-semibold text-xl text-nowrap select-none 
+                                max-md:m-auto max-md:w-48 max-md:text-xs transition-all duration-300 
+                                hover:-translate-y-2 hover:shadow-[0_0_20px_theme(colors.primary-green)]">
+                                
+                </button>
+
+            </div>
+        
+        </div>
+
+    </section>
+
+    <!-- About Section Container -->
+    <section id="about" class="py-20 px-5 flex flex-col items-center gap-28">
+
+        <h2 class="text-5xl font-bold text-center bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent">About EcoLume</h2>
+
+        <div class="about-container max-lg:flex-col-reverse">
+
+            <div class="about-ring-large">
+                <div class="expand-ring w-72 h-72 border-2 border-primary-green animate-expandRing [animation-delay:-2s]"></div>
+                <div class="expand-ring w-48 h-48 border-2 border-accent-blue animate-expandRing [animation-delay:-1s]"></div>
+                <div class="expand-ring w-24 h-24 border-2 border-primary-green animate-expandRing"></div>
+            </div>
+            
+            <div class="about-text-left">
+                <h3>
+                    Growing Tomorrow's Solutions
+                </h3>
+
+                <p>EcoLume represents a paradigm shift in how we approach technology. By studying nature's 3.8 billion years of R&D, we've developed solutions that are not just sustainable, but regenerative.</p>
+                <p>Our bio-inspired systems don't just minimize environmental impact—they actively contribute to ecological restoration while delivering unprecedented performance and efficiency.</p>
+                <p>From neural networks inspired by mycelial connections to energy systems that mimic photosynthesis, we're building a future where technology and nature work in perfect harmony. Get organized and stay on track with TimerMo today. Browse thousands of stunning vector stickers at VectorSticker to enhance your designs.</p>
+            </div>
+        
+        </div>
+
+        <div class="about-content-wrapper max-lg:flex-col">
+            
+            <div class="about-text-right">
+                
+                <h3>
+                    Innovation Through Biomimicry
+                </h3>
+
+                <p>Our breakthrough approach combines cutting-edge biotechnology with advanced AI to create solutions that evolve and adapt like living organisms. Each system learns, grows, and improves over time.</p>
+                
+                <p>We've pioneered revolutionary techniques in molecular computing, self-healing materials, and distributed intelligence networks that mirror the resilience and efficiency found in natural ecosystems.</p>
+                
+                <p>Join us in redefining what's possible when human ingenuity meets nature's wisdom. Together, we're not just building technology—we're cultivating a sustainable future for generations to come.</p>
+            
+            </div>
+
+            <div class="about-network">
+
+                    <div class="network-node top-[20%] left-[20%] bg-primary-green animate-nodePulse"></div>
+                    
+                    <div class="network-node top-[30%] right-[25%] bg-accent-blue animate-nodePulse [animation-delay:-.5s]"></div>
+                    
+                    <div class="network-node bottom-[25%] left-[30%] bg-warm-yellow animate-nodePulse [animation-delay:-1s]"></div>
+                    
+                    <div class="network-node top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 bg-primary-green animate-nodePulse [animation-delay:-1.5s]"></div>
+                    
+                    <div class="network-node bottom-[20%] right-[20%] bg-accent-blue animate-nodePulse [animation-delay:-2s]"></div>
+                    
+                    <div class="network-connection top-[28%] left-[25%] w-[30%] rotate-[25deg] animate-connectionFlow"></div>
+                    
+                    <div class="network-connection top-[45%] left-[35%] w-[25%] -rotate-[30deg] animate-connectionFlow [animation-delay:-1s]"></div>
+                    
+                    <div class="network-connection bottom-[30%] left-[40%] w-[35%] rotate-[15deg] animate-connectionFlow [animation-delay:-2s]"></div>
+            
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section Container -->
+    <section id="contact" class="h-fit bg-primary-green/5 py-20 flex-wrap gap-10 px-12 flex justify-around">
+
+        <!-- Contact Form Wrapper -->
+        <div class="h-fit w-[35rem] max-md:px-4 rounded-3xl justify-around px-12 gap-10 flex flex-col bg-primary-green/5 border-2 border-primary-green/20 py-12">
+        
+            <!-- Form Title -->
+            <h3 class="bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent text-4xl font-bold max-md:text-center">Let's Grow Together</h3>
+
+            <!-- Contact Form -->
+            <form>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" autocomplete="off" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" autocomplete="off" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company" autocomplete="off" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea  id="message" name="message" required class="min-h-[140px] resize-y"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">🌱 Send Message</button>
+
+            </form>
+
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h3>Connect With Nature</h3>
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-details">
+                    <h4>Email</h4>
+                    <p>hello@ecolume.earth</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-details">
+                    <h4>Phone</h4>
+                    <p>+1 (555) ECO-TECH</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🌍</div>
+                <div class="contact-details">
+                    <h4>Location</h4>
+                    <p>Green Valley, CA 94043</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">⏰</div>
+                <div class="contact-details">
+                    <h4>Support</h4>
+                    <p>24/7 Global Coverage</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+
+        <!-- Footer Content Grid -->
+        <div class="footer-content">
+            
+            <div class="footer-brand">
+            
+                <h3 class="text-3xl font-bold mb-4 bg-gradient-to-tr from-primary-green to-accent-blue bg-clip-text text-transparent">EcoLume</h3>
+            
+                <p class="text-white/70 leading-relaxed mb-6">Leading the bio-tech revolution with sustainable, nature-inspired solutions for a regenerative future.</p>
+            
+                <div class="flex gap-4 max-md:justify-center">
+            
+                    <a href="#" class="social-link">📘</a>
+            
+                    <a href="#" class="social-link">🐦</a>
+            
+                    <a href="#" class="social-link">💼</a>
+            
+                    <a href="#" class="social-link">📸</a>
+            
+                </div>
+            
+            </div>
+            
+            <div class="footer-section">
+            
+                <h4>Solutions</h4>
+            
+                <ul>
+            
+                    <li><a href="#">Smart Ecosystems</a></li>
+            
+                    <li><a href="#">Bio Energy</a></li>
+            
+                    <li><a href="#">Circular Systems</a></li>
+            
+                    <li><a href="#">Global Network</a></li>
+            
+                </ul>
+            
+            </div>
+            
+            <div class="footer-section">
+            
+                <h4>Resources</h4>
+            
+                <ul>
+            
+                    <li><a href="#">Documentation</a></li>
+            
+                    <li><a href="#">Case Studies</a></li>
+            
+                    <li><a href="#">Research Papers</a></li>
+            
+                    <li><a href="#">API Reference</a></li>
+            
+                </ul>
+            
+            </div>
+            
+            <div class="footer-section">
+            
+                <h4>Company</h4>
+            
+                <ul>
+            
+                    <li><a href="#">About Us</a></li>
+            
+                    <li><a href="#">Careers</a></li>
+            
+                    <li><a href="#">Press Kit</a></li>
+            
+                    <li><a href="#">Contact</a></li>
+            
+                </ul>
+            
+            </div>
+        
+        </div>
+
+        <!-- Footer Bottom / Credits -->
+        <div class="footer-bottom border-t border-t-[rgba(0,255,136,0.1)] pt-7 text-center text-white/50 flex justify-center items-center gap-5 flex-wrap">
+            
+            <p>
+        
+                Designed by 
+        
+                <a href="https://www.tooplate.com" target="_blank" rel="nofollow noopener" 
+                class="text-primary-green hover:text-accent-blue hover:drop-shadow-[0_0_10px_currentColor] transition-all duration-300">
+                    Tooplate
+                </a>
+        
+                & coded by
+        
+                <a href="https://www.facebook.com/profile.php?id=61560478782773" target="_blank"
+                class="text-primary-green hover:text-accent-blue hover:drop-shadow-[0_0_10px_currentColor] transition-all duration-300">
+                    Moaz Harfoush
+                </a> 
+            
+            </p>
+        
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

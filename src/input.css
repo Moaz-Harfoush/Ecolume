@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  body {
+    @apply min-h-screen pt-20 font-['Space_Grotesk'] 
+    bg-[linear-gradient(135deg,#0a1a0a_0%,#1a2f1a_50%,#0f1f0f_100%)] relative overflow-x-hidden;
+  }
+  
+  ::selection {
+    @apply bg-primary-green  text-deep-forest;
+  }
+
+  /* ===== Custom scrollbar styling ===== */
+  ::-webkit-scrollbar {
+    @apply w-3; /* Set scrollbar width */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-br from-primary-green to-accent-blue rounded-lg; /* Gradient color for scrollbar thumb */
+  }
+
+}
+
+@layer components {
+
+  /* ===== General leaf styles (applied to all leaves) ===== */
+  .leaf {
+    @apply absolute opacity-60 animate-floatOrganic;
+    /* Positioned absolutely, semi-transparent, floating animation */
+  }
+
+  /* ===== First leaf (green → blue gradient, positioned top-left) ===== */
+  .leaf-1 {
+    @apply w-[80px] h-[120px] bg-gradient-to-br from-primary-green to-accent-blue 
+    top-[20%] left-[10%];
+    clip-path: ellipse(40% 60% at 50% 40%);
+  }
+
+  /* ===== Second leaf (blue → yellow gradient, positioned right-middle, animation */
+  .leaf-2 {
+    @apply w-[60px] h-[90px] bg-gradient-to-br from-accent-blue to-warm-yellow
+    top-[60%] right-[15%];
+    clip-path: ellipse(35% 65% at 50% 35%);
+    animation-delay: -5s; /* Starts animation slightly earlier */
+  }
+
+  /* ===== Third leaf (yellow → green gradient, bottom-left, longer delay) ===== */
+  .leaf-3 {
+    @apply  w-[100px] h-[150px] bg-gradient-to-br from-warm-yellow to-primary-green
+    bottom-[20%] left-[20%];
+    clip-path: ellipse(45% 70% at 50% 30%);
+    animation-delay: -10s; /* Longer animation delay for variation */
+  }
+
+
+  /* ===== Particle style (tiny glowing dots that float upward) ===== */
+  .bio-particle {
+    @apply fixed -z-20 w-[3px] h-[3px] rounded-full bg-primary-green 
+    opacity-0 shadow-[0_0_10px_theme(colors.primary-green)] animate-bioFloat;
+  }
+
+
+  /* Shadow for header when scrolled */
+  header.scrolled {
+    @apply shadow-[0_0_20px_theme(colors.primary-green)];
+  }
+
+  /* Basic nav list items styling */
+  nav ul li, .mobile-nav-wrapper ul li {
+    @apply w-1/4 h-full flex justify-center items-center; 
+  }
+
+  /* Mobile nav list items specific styling */
+  .mobile-nav-wrapper ul li {
+    @apply flex justify-center items-center w-2/5 h-10;
+  }
+
+  /* Navigation links with hover and active gradient effect */
+  nav ul li a, .mobile-nav-wrapper ul li a {
+    @apply relative text-light-mint font-medium w-full h-full flex items-center justify-center 
+    rounded-3xl z-20 transition-all duration-500 
+    before:content-[''] before:w-full before:h-full before:rounded-3xl 
+    before:absolute before:top-0 before:bg-gradient-to-br before:from-primary-green
+    before:to-accent-blue before:-z-10 before:shadow-[0_0_10px_theme(colors.primary-green)] 
+    before:duration-500 before:transition-transform cursor-pointer
+    before:scale-x-0 before:origin-left;
+  }
+
+  /* Active and hover states for links */
+  nav ul li a.active,
+  nav ul li a:hover,
+  .mobile-nav-wrapper ul li a.active,
+  .mobile-nav-wrapper ul li a:hover  {
+    @apply text-deep-forest before:scale-x-100;
+  }
+
+  /* Hidden mobile navigation panel */
+  .mobile-nav-wrapper {
+    @apply w-full h-64 bg-deep-forest text-light-mint fixed top-20
+    flex justify-center duration-500 transform origin-top; 
+  }
+
+  /* Mobile menu layout vertically centered */
+  .mobile-nav-wrapper ul {
+    @apply w-full h-full rounded-none border-none bg-deep-forest flex flex-col justify-evenly;
+  }
+
+  /* Hamburger icon lines */
+  .menu-bar {
+    @apply absolute w-full h-[3.5px] rounded-xl bg-gradient-to-br from-primary-green to-accent-blue 
+    shadow-[0_0_10px_theme(colors.primary-green)] transition-all duration-300 ease-in-out;
+  }
+
+
+  /* Outer and inner rings of the bio-sphere */
+  .bio-sphere::before,
+  .bio-sphere::after {
+    @apply content-[''] absolute rounded-full border-2 opacity-30;
+  }
+
+  /* Outer ring with green border and orbit animation */
+  .bio-sphere::before {
+    @apply w-[120%] h-[120%] top-[-10%] left-[-10%] border-primary-green animate-orbit;
+  }
+
+  /* Inner ring with blue border rotating in opposite direction */
+  .bio-sphere::after {
+    @apply w-[80%] h-[80%] top-[10%] left-[10%] border-accent-blue animate-orbitReverse;
+  }
+
+  /* Text that orbits around the sphere */
+  .text-circle {
+    @apply absolute text-[1.1rem] max-md:text-[.7rem] tracking-[2px] uppercase
+    text-primary-green opacity-0 transition-opacity duration-500;
+  }
+
+  /* Active state to make text visible */
+  .text-circle.active {
+    @apply opacity-100;
+  }
+
+
+  /* Stats heading style (h3) */
+  .stats-section div h3 {
+    @apply text-primary-green text-5xl font-bold; 
+  }
+
+  /* Stats description style (p) */
+  .stats-section div p {
+    @apply mt-3 text-light-mint text-xl font-semibold;
+  }
+
+
+
+  /* Feature Card Style */
+  .feature-card {
+    @apply bg-transparent border-transparent border-[1px] rounded-2xl p-4 
+    flex gap-6 items-center max-md:flex-col cursor-pointer duration-300
+    hover:translate-x-2 hover:bg-primary-green/5 hover:border-[1px] hover:border-glow-green;
+  }
+
+  /* Active Card Style */
+  .feature-card.active {
+    @apply bg-[linear-gradient(135deg,theme(colors.glow-green)20%,theme(colors.glow-blue))] 
+    border-primary-green shadow-[0_8px_20px_theme(colors.glow-green)];
+  }
+
+  /* Card Icon Style */
+  .feature-card > div:first-child {
+    @apply w-16 h-16 text-2xl rounded-xl flex justify-center items-center
+    bg-gradient-to-br from-primary-green to-accent-blue;
+  }
+
+  /* Card Text Container Style */
+  .feature-card > div:last-child {
+    @apply flex flex-col gap-1 max-md:text-center; 
+  }
+
+  /* Card Heading Style */
+  .feature-card > div:last-child h3 {
+    @apply text-primary-green text-xl font-semibold max-md:text-base;
+  }
+
+  /* Card Description Style */
+  .feature-card > div:last-child p {
+    @apply text-light-mint max-md:text-xs;
+  }
+
+
+  /* Feature Benefits Item Style */
+  .feature-benefits > div {
+    @apply w-[275px] max-md:w-full p-3 rounded-xl border-[1px]
+    bg-primary-green/10 border-primary-green/20 flex flex-col gap-1 max-md:text-center 
+    transition-all duration-300 hover:border-primary-green 
+    hover:-translate-y-2 hover:shadow-[8px_8px_50px_theme(colors.glow-green)];
+  }
+
+  /* Benefit Heading Style */
+  .feature-benefits > div h3 {
+    @apply text-primary-green text-lg font-semibold;
+  }
+
+  /* Benefit Text Style */
+  .feature-benefits > div p {
+    @apply px-2 text-light-mint text-sm;
+  }
+
+
+
+  /* About Container Layout */
+  .about-container, .about-content-wrapper {
+    @apply w-full flex items-center justify-around max-lg:gap-16;
+  }
+
+  /* Text Blocks Styling */
+  .about-text-left, .about-text-right {
+    @apply w-[36rem] flex flex-col gap-6 max-lg:w-11/12 max-lg:text-center;
+  }
+
+  /* Text Headings Styling */
+  .about-text-left h3, .about-text-right h3 {
+    @apply text-4xl max-md:text-3xl font-bold 
+    bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent;
+  }
+
+  /* Paragraphs Styling */
+  .about-text-left p, .about-text-right p {
+    @apply text-xl text-light-mint max-lg:text-lg;
+  }
+
+  /* Ring / Network Containers */
+  .about-ring-large, .about-network {
+    @apply w-[24rem] h-[24rem] relative rounded-full flex items-center justify-center bg-radial-yellow;
+  }
+
+  /* Expanding Rings */
+  .expand-ring {
+    @apply absolute rounded-full opacity-50;
+  }
+
+  /* Network Node Styling */
+  .network-node {
+    @apply w-3 h-3 absolute rounded-full shadow-[0_0_20px_theme(colors.primary-green)];
+  }
+
+  /* Network Connection Styling */
+  .network-connection {
+    @apply  absolute h-[2px] opacity-40 
+    bg-[linear-gradient(90deg,theme(colors.primary-green)_0%,transparent_50%,theme(colors.accent-blue)_100%)];
+  }
+
+
+
+  /* Form Group Styling */
+  .form-group {
+    @apply mb-8;
+  }
+
+  .form-group label {
+    @apply block font-semibold text-primary-green mb-3 text-lg;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    @apply w-full p-4 bg-white/10 border-2 border-primary-green/20 rounded-xl
+  text-white text-base transition-all duration-300 focus:outline-none
+    focus:border-primary-green focus:bg-white/20 focus:shadow-[0_0_20px_theme(colors.glow-green)]
+    max-md:p-2;
+  }
+
+  /* Submit Button Styling */
+  .submit-btn {
+    @apply w-full py-4 bg-gradient-to-br from-primary-green to-accent-blue text-deep-forest 
+    border-none rounded-full text-lg font-semibold cursor-pointer transition-all duration-300 
+    hover:-translate-y-0.5 hover:shadow-[0_12px_40px_theme(colors.glow-green)]
+    max-md:text-base;
+  }
+
+  /* Contact Section Title Styling */
+  .contact-info h3 {
+    @apply  text-[2.5rem] font-bold mb-8 
+    bg-gradient-to-tr from-primary-green to-accent-blue 
+    bg-clip-text text-transparent max-md:text-3xl;
+  }
+
+  /* Contact Item Container */
+  .contact-item {
+    @apply flex items-center gap-5 mb-8 p-5 bg-white/5 rounded-2xl 
+    border border-primary-green/10 transition-all duration-300 hover:border-primary-green
+    hover:translate-x-2 max-md:flex-col max-md:text-center;
+  }
+
+  /* Icon inside Contact Item */
+  .contact-icon {
+    @apply w-[50px] h-[50px] rounded-full flex items-center justify-center 
+    bg-gradient-to-tr from-primary-green to-accent-blue text-[1.3rem];
+  }
+
+  /* Contact Details Heading */
+  .contact-details h4 {
+    @apply text-primary-green font-semibold mb-1;
+  }
+
+  /* Contact Details Text */
+  .contact-details p {
+    @apply text-white/70;
+  }
+
+
+
+  /* Footer Container Styling */
+  footer {
+    @apply bg-deep-forest border-t border-glow-green py-14 px-10;
+  }
+
+  /* Footer Content Grid */
+  .footer-content {
+    @apply max-w-[87.5rem] mx-auto grid grid-cols-[2fr_1fr_1fr_1fr] gap-14 mb-10
+    max-md:text-center max-md:gap-10 max-md:grid-cols-[1fr];
+  }
+
+  /* Social Media Links */
+  .social-link {
+    @apply w-10 h-10 flex items-center justify-center rounded-full 
+    bg-glow-green/5 border border-glow-green 
+    text-primary-green no-underline transition-all duration-300 ease-in-out
+    hover:bg-primary-green hover:text-deep-forest hover:-translate-y-[2px];
+  }
+
+  /* Footer Section Titles */
+  .footer-section h4 {
+    @apply font-semibold text-primary-green mb-5;
+  }
+
+  /* Footer Section List Items */
+  .footer-section ul li {
+    @apply mb-3;
+  }
+
+  /* Footer Section Links */
+  .footer-section ul li a {
+    @apply text-white/70 no-underline transition-all duration-300 ease-in-out
+    hover:text-primary-green hover:pl-2;
+  }
+
+}
+
+
+
+
+
+
