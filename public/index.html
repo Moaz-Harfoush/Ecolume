@@ -30,44 +30,43 @@
     <div class="particle-system" id="particleSystem"></div>
 
     <!-- Main website header fixed at the top -->
-    <header class="w-full h-20 bg-deep-forest fixed top-0 z-10 duration-300">
+    <header class="w-full h-20 fixed top-0 z-10 duration-300 bg-deep-forest">
+        <nav class="h-full flex justify-between items-center px-16 max-lg:px-6">
 
-        <!-- Navigation bar with logo and menu -->
-        <nav class="w-full h-full flex justify-between items-center px-16 max-lg:px-6">
-
-            <!-- Logo container with rotating leaf icon -->
-            <div class="flex items-center gap-2">
-
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-green to-accent-blue shadow-[0_0_10px_theme(colors.primary-green)]
-                flex items-center justify-center text-2xl animate-spinSlow">🌿</div>
-                
-                <!-- Brand title with gradient color -->
-                <span class="bg-gradient-to-r from-primary-green to-accent-blue bg-clip-text text-transparent
-                text-3xl font-bold tracking-[1.5px]">EcoLume</span>
-            
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+            <div
+            class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-green to-accent-blue
+            shadow-[0_0_10px_theme(colors.primary-green)]
+            flex items-center justify-center text-2xl animate-spinSlow"
+            >
+            🌿
             </div>
-        
-            <!-- Desktop navigation links -->
-            <ul class="w-full h-10 rounded-3xl max-w-[27rem] flex max-md:hidden items-center gap-4 bg-deep-forest border-[1px] border-secondary-green">
-                <li ><a class="active" href="#home">Home</a></li>
-                <li ><a href="#features">Features</a></li>
-                <li ><a href="#about">About</a></li>
-                <li ><a href="#contact">Contact</a></li>
-            </ul>  
-            
-            <!-- Hamburger menu icon for mobile view -->
-            <div class="menu-toggle w-[35px] h-[18px] relative cursor-pointer hidden max-md:flex">
-            
-                <span class="menu-bar top-0"></span>
 
-                <span class="menu-bar top-[9px]"></span>
-                
-                <span class="menu-bar top-[18px]"></span>
-            
-            </div>
-    
+            <span
+            class="bg-gradient-to-r from-primary-green to-accent-blue
+            bg-clip-text text-transparent text-3xl font-bold tracking-[1.5px]"
+            >
+            EcoLume
+            </span>
+        </div>
+
+        <!-- Navigation -->
+        <ul class="mobile-menu">
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Hamburger -->
+        <div class="menu-toggle w-[35px] h-[18px] relative cursor-pointer hidden max-md:flex">
+            <span class="menu-bar top-0"></span>
+            <span class="menu-bar top-[9px]"></span>
+            <span class="menu-bar top-[18px]"></span>
+        </div>
+
         </nav>
-
     </header>
 
     <!-- Home Section -->

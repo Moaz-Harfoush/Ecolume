@@ -68,52 +68,68 @@
     @apply shadow-[0_0_20px_theme(colors.primary-green)];
   }
 
-  /* Basic nav list items styling */
-  nav ul li, .mobile-nav-wrapper ul li {
-    @apply w-1/4 h-full flex justify-center items-center; 
+  /* Navigation menu */
+  nav ul {
+    @apply w-full h-10 rounded-3xl max-w-[27rem] flex items-center gap-4
+    bg-deep-forest border border-secondary-green
+    max-md:fixed max-md:max-w-full max-md:h-80
+    max-md:top-[5rem] max-md:left-0
+    max-md:flex-col max-md:border-transparent max-md:rounded-none
+    max-md:origin-top max-md:duration-500;
   }
 
-  /* Mobile nav list items specific styling */
-  .mobile-nav-wrapper ul li {
-    @apply flex justify-center items-center w-2/5 h-10;
+  /* Mobile menu states */
+  .mobile-menu {
+    @apply max-md:scale-y-0;
   }
 
-  /* Navigation links with hover and active gradient effect */
-  nav ul li a, .mobile-nav-wrapper ul li a {
-    @apply relative text-light-mint font-medium w-full h-full flex items-center justify-center 
-    rounded-3xl z-20 transition-all duration-500 
-    before:content-[''] before:w-full before:h-full before:rounded-3xl 
-    before:absolute before:top-0 before:bg-gradient-to-br before:from-primary-green
-    before:to-accent-blue before:-z-10 before:shadow-[0_0_10px_theme(colors.primary-green)] 
-    before:duration-500 before:transition-transform cursor-pointer
-    before:scale-x-0 before:origin-left;
+  .mobile-menu.open {
+    @apply max-md:scale-y-100;
   }
 
-  /* Active and hover states for links */
+  nav ul li {
+    @apply w-1/4 h-full flex justify-center items-center;
+  }
+
+  nav ul li a {
+    @apply relative text-light-mint font-medium w-full h-full
+    flex items-center justify-center rounded-3xl z-20
+    transition-all duration-500
+    before:content-[''] before:absolute before:inset-0
+    before:rounded-3xl before:bg-gradient-to-br
+    before:from-primary-green before:to-accent-blue
+    before:-z-10 before:scale-x-0 before:origin-left
+    before:transition-transform before:duration-500
+    before:shadow-[0_0_10px_theme(colors.primary-green)]
+    max-md:h-10;
+  }
+
   nav ul li a.active,
-  nav ul li a:hover,
-  .mobile-nav-wrapper ul li a.active,
-  .mobile-nav-wrapper ul li a:hover  {
+  nav ul li a:hover {
     @apply text-deep-forest before:scale-x-100;
   }
 
-  /* Hidden mobile navigation panel */
-  .mobile-nav-wrapper {
-    @apply w-full h-64 bg-deep-forest text-light-mint fixed top-20
-    flex justify-center duration-500 transform origin-top; 
-  }
-
-  /* Mobile menu layout vertically centered */
-  .mobile-nav-wrapper ul {
-    @apply w-full h-full rounded-none border-none bg-deep-forest flex flex-col justify-evenly;
-  }
-
-  /* Hamburger icon lines */
+  /* Hamburger bars */
   .menu-bar {
-    @apply absolute w-full h-[3.5px] rounded-xl bg-gradient-to-br from-primary-green to-accent-blue 
-    shadow-[0_0_10px_theme(colors.primary-green)] transition-all duration-300 ease-in-out;
+    @apply absolute w-full h-[3.5px] rounded-xl
+    bg-gradient-to-br from-primary-green to-accent-blue
+    shadow-[0_0_10px_theme(colors.primary-green)]
+    transition-all duration-300 ease-in-out;
   }
 
+  /* Hamburger active animation */
+  .menu-toggle.active .menu-bar:nth-child(1) {
+    @apply top-[9px] rotate-45;
+  }
+
+  .menu-toggle.active .menu-bar:nth-child(2) {
+    @apply opacity-0;
+  }
+
+  .menu-toggle.active .menu-bar:nth-child(3) {
+    @apply top-[9px] -rotate-45;
+  }
+  
 
   /* Outer and inner rings of the bio-sphere */
   .bio-sphere::before,

@@ -30,7 +30,6 @@ function createBioParticles() {
 createBioParticles();
 
 
-
 const header = document.querySelector("header");
 
 // Add scroll event to toggle shadow on header
@@ -42,53 +41,31 @@ window.addEventListener('scroll', () => {
     }
 });
 
-
-const mobileMenuWrapper = document.createElement("div");
-const navListClone = document.querySelector("nav ul").cloneNode(true);
-mobileMenuWrapper.classList.add("mobile-nav-wrapper");
-mobileMenuWrapper.style.transform = "scaleY(0)";
-mobileMenuWrapper.appendChild(navListClone);
-document.body.appendChild(mobileMenuWrapper);
-
-const desktopNavLinks = document.querySelectorAll("nav ul li a");
-const mobileNavLinks = document.querySelectorAll(".mobile-nav-wrapper ul li a");
-const menuIcon = document.querySelector(".menu-toggle");
-const lines = document.querySelectorAll(".menu-bar");
-
 // Function to open mobile menu
-function openMenu(bars, menu) {
-    bars[1].style.opacity = "0";
-    bars[0].style.top = "9px";
-    bars[0].style.transform = "rotate(45deg)";
-    bars[2].style.top = "9px";
-    bars[2].style.transform = "rotate(-45deg)";
-    menu.style.transform = "scaleY(1)";
-}
+const mobileMenu = document.querySelector(".mobile-menu");
+const menuToggle = document.querySelector(".menu-toggle");
 
-// Function to close mobile menu
-function closeMenu(bars, menu) {
-    bars[1].style.opacity = "1";
-    bars[0].style.top = "0";
-    bars[0].style.transform = "rotate(0deg)";
-    bars[2].style.top = "18px";
-    bars[2].style.transform = "rotate(0deg)";
-    menu.style.transform = "scaleY(0)";
-}
-
-// Toggle mobile menu on hamburger click
-menuIcon.addEventListener("click", () => {
-    menuIcon.classList.toggle("active");
-    if (menuIcon.classList.contains("active")) {
-        openMenu(lines,mobileMenuWrapper);
-    } else {
-        closeMenu(lines,mobileMenuWrapper);
-    }
+menuToggle.addEventListener("click", () => {
+    menuToggle.classList.toggle("active");
+    mobileMenu.classList.toggle("open");
 });
 
-// Close mobile menu on window resize if desktop view
+const desktopNavLinks = document.querySelectorAll("nav ul li a");
+desktopNavLinks.forEach(link => {
+link.addEventListener("click", () => {
+    if (window.innerWidth < 768) {
+        menuToggle.classList.remove("active");
+        mobileMenu.classList.remove("open");
+    }
+});
+});
+
+
+// Reset menu on resize (desktop)
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 768 && menuIcon.classList.contains("active")) {
-        closeMenu(lines,mobileMenuWrapper);
+    if (window.innerWidth > 768) {
+        menuToggle.classList.remove("active");
+        mobileMenu.classList.remove("open");
     }
 });
 
@@ -117,10 +94,7 @@ function handleNavLinksClick(links) {
         });
     });
 }
-
-// Apply click handling to desktop and mobile links
 handleNavLinksClick(desktopNavLinks);
-handleNavLinksClick(mobileNavLinks);
 
 
 // Function to animate counters in the stats section
@@ -199,15 +173,8 @@ function observeSectionsAndSetActive(navContainerSelector, observedLinks, thresh
 }
 
 // Start observing sections for header nav
-observeSectionsAndSetActive("header",desktopNavLinks, .3);
+observeSectionsAndSetActive("header", desktopNavLinks, .2);
 
-
-// Close mobile menu when a mobile nav link is clicked
-mobileNavLinks.forEach(el => {
-    el.addEventListener("click", () => {
-        closeMenu(lines,mobileMenuWrapper);
-    });
-});
 
 // Adds smooth scrolling behavior when clicking any link inside a section that starts with #
 document.querySelectorAll('section a[href^="#"]').forEach(anchor => {
@@ -217,6 +184,17 @@ document.querySelectorAll('section a[href^="#"]').forEach(anchor => {
         target.scrollIntoView({ behavior: "smooth" });
     });
 });
+
+
+
+
+
+
+
+
+
+
+
 
 
 const featureCards = document.querySelectorAll(".feature-card");
